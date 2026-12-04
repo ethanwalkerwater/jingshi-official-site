@@ -79,6 +79,134 @@ export const teacherFeedbackByName: Record<string, TeacherFeedbackProfile> =
       }
     ]
   },
+  "包天翊": {
+    "classStyle": null,
+    "teachingPace": null,
+    "classroomInteraction": null,
+    "reviewCount": 15,
+    "reviews": [
+      {
+        "id": "654926ed8cfe",
+        "author": "S 同学",
+        "reviewerType": "student",
+        "date": "2026年5月",
+        "content": "授课认真",
+        "avatar": "/avatars/thumbs/23.svg"
+      },
+      {
+        "id": "b2d5ce67db48",
+        "author": "G 同学家长",
+        "reviewerType": "parent",
+        "date": "2026年5月",
+        "content": "感谢包老师在〔G 同学〕IG数学备考期间给予的所有支持和帮助。",
+        "avatar": "/avatars/thumbs/22.svg"
+      },
+      {
+        "id": "24344435eabc",
+        "author": "G 同学",
+        "reviewerType": "student",
+        "date": "2026年5月",
+        "content": "很认真细心",
+        "avatar": "/avatars/thumbs/22.svg"
+      },
+      {
+        "id": "25cd1fbb196a",
+        "author": "G 同学家长",
+        "reviewerType": "parent",
+        "date": "2026年4月",
+        "content": "高效",
+        "avatar": "/avatars/thumbs/22.svg"
+      },
+      {
+        "id": "e3adb3cb588d",
+        "author": "G 同学",
+        "reviewerType": "student",
+        "date": "2026年4月",
+        "content": "服务的很到位，给我的帮助很大",
+        "avatar": "/avatars/thumbs/22.svg"
+      },
+      {
+        "id": "b248c8eb1be2",
+        "author": "G 同学",
+        "reviewerType": "student",
+        "date": "2026年3月",
+        "content": "给我的帮助很大",
+        "avatar": "/avatars/thumbs/22.svg"
+      },
+      {
+        "id": "5d38065b0f27",
+        "author": "L 同学家长",
+        "reviewerType": "parent",
+        "date": "2026年2月",
+        "content": "孩子非常喜欢",
+        "avatar": "/avatars/thumbs/05.svg"
+      },
+      {
+        "id": "ea15b86e9777",
+        "author": "V 同学家长",
+        "reviewerType": "parent",
+        "date": "2026年2月",
+        "content": "非常优秀的老师",
+        "avatar": "/avatars/thumbs/16.svg"
+      },
+      {
+        "id": "1f6a598327d4",
+        "author": "J 同学",
+        "reviewerType": "student",
+        "date": "2026年2月",
+        "content": "快速且能让我听懂，效率很高",
+        "avatar": "/avatars/thumbs/14.svg"
+      },
+      {
+        "id": "7b9640a2a7a2",
+        "author": "G 同学",
+        "reviewerType": "student",
+        "date": "2026年2月",
+        "content": "老师认真负责",
+        "avatar": "/avatars/thumbs/22.svg"
+      },
+      {
+        "id": "dcf64f34f7dc",
+        "author": "N 同学家长",
+        "reviewerType": "parent",
+        "date": "2026年1月",
+        "content": "认真 耐心",
+        "avatar": "/avatars/thumbs/23.svg"
+      },
+      {
+        "id": "8e2db4bbbc9b",
+        "author": "V 同学家长",
+        "reviewerType": "parent",
+        "date": "2026年1月",
+        "content": "在包老师的帮助下，〔V 同学〕不仅数学取得了显著的进步，更难得的是收获了自信，如今他能自豪地说自己的数学是A，能遇到您这样一位好老师，是孩子们的幸运。",
+        "avatar": "/avatars/thumbs/16.svg"
+      },
+      {
+        "id": "7305bec5609a",
+        "author": "J 同学家长",
+        "reviewerType": "parent",
+        "date": "2026年1月",
+        "content": "包老师在教学上很有办法，孩子们的成绩提升明显。不仅如此，孩子在待人接物上也颇有包老师的绅士风范。",
+        "avatar": "/avatars/thumbs/13.svg"
+      },
+      {
+        "id": "c3ed2ed16193",
+        "author": "谢同学家长",
+        "reviewerType": "parent",
+        "date": "2026年1月",
+        "content": "包老师真是位难得的好老师，对学生的付出有目共睹，认真负责的态度让我们家长特别安心，非常感谢！",
+        "avatar": "/avatars/thumbs/11.svg"
+      },
+      {
+        "id": "c987813c2c97",
+        "author": "G 同学家长",
+        "reviewerType": "parent",
+        "date": "2026年1月",
+        "content": "效率高",
+        "avatar": "/avatars/thumbs/22.svg"
+      }
+    ]
+  },
   "张劭景": {
     "classStyle": {
       "position": 7,
@@ -149,14 +277,30 @@ export const teacherFeedbackByName: Record<string, TeacherFeedbackProfile> =
       "position": 79,
       "responseCount": 14
     },
-    "reviewCount": 4,
+    "reviewCount": 6,
     "reviews": [
+      {
+        "id": "e94afc056fbd",
+        "author": "王同学",
+        "reviewerType": "student",
+        "date": "2026年9月",
+        "content": "luyi老师真的超级好啊 讲得也超级好 我爱luyi老师",
+        "avatar": "/avatars/thumbs/09.svg"
+      },
       {
         "id": "9ad847b7db5e",
         "author": "匿名反馈",
         "reviewerType": "anonymous",
         "date": "2026年6月",
         "content": "更能激发孩子的学习主动性",
+        "avatar": "/avatars/thumbs/08.svg"
+      },
+      {
+        "id": "b53e37811c93",
+        "author": "姚同学",
+        "reviewerType": "student",
+        "date": "2026年5月",
+        "content": "细心",
         "avatar": "/avatars/thumbs/08.svg"
       },
       {
@@ -198,7 +342,7 @@ export const teacherFeedbackByName: Record<string, TeacherFeedbackProfile> =
       "position": 68,
       "responseCount": 31
     },
-    "reviewCount": 7,
+    "reviewCount": 10,
     "reviews": [
       {
         "id": "dda0a14e2801",
@@ -225,12 +369,28 @@ export const teacherFeedbackByName: Record<string, TeacherFeedbackProfile> =
         "avatar": "/avatars/thumbs/22.svg"
       },
       {
+        "id": "16e676233769",
+        "author": "李同学",
+        "reviewerType": "student",
+        "date": "2026年5月",
+        "content": "查漏补缺，我问他答",
+        "avatar": "/avatars/thumbs/09.svg"
+      },
+      {
         "id": "be2402c86f5c",
         "author": "游同学家长",
         "reviewerType": "parent",
         "date": "2026年4月",
         "content": "都很满意",
         "avatar": "/avatars/thumbs/09.svg"
+      },
+      {
+        "id": "1d81d953b5e8",
+        "author": "谢同学家长",
+        "reviewerType": "parent",
+        "date": "2026年3月",
+        "content": "对于目标达成的有效手段可以再多建议与跟进",
+        "avatar": "/avatars/thumbs/14.svg"
       },
       {
         "id": "e0da709183d0",
@@ -245,7 +405,7 @@ export const teacherFeedbackByName: Record<string, TeacherFeedbackProfile> =
         "author": "J 同学家长",
         "reviewerType": "parent",
         "date": "2026年1月",
-        "content": "郑老师，不仅数xueq可以辅导Jack，物理也可以顺便给Jack辅导一下，讲了很多物理题",
+        "content": "郑老师不仅数学可以辅导〔J 同学〕，物理也可以顺便给〔J 同学〕辅导一下，讲了很多物理题",
         "avatar": "/avatars/thumbs/14.svg"
       },
       {
@@ -255,6 +415,14 @@ export const teacherFeedbackByName: Record<string, TeacherFeedbackProfile> =
         "date": "2026年1月",
         "content": "小朋友非常喜欢，成绩提高有一丢丢慢，还是很棒的",
         "avatar": "/avatars/thumbs/12.svg"
+      },
+      {
+        "id": "b75801f49cca",
+        "author": "谢同学家长",
+        "reviewerType": "parent",
+        "date": "2026年1月",
+        "content": "希望能家校一起同策同力，提高孩子学习的内驱力",
+        "avatar": "/avatars/thumbs/14.svg"
       }
     ]
   },
@@ -328,14 +496,14 @@ export const teacherFeedbackByName: Record<string, TeacherFeedbackProfile> =
       "position": 51,
       "responseCount": 45
     },
-    "reviewCount": 18,
+    "reviewCount": 22,
     "reviews": [
       {
         "id": "9ce908349241",
         "author": "G 同学家长",
         "reviewerType": "parent",
         "date": "2026年5月",
-        "content": "Gavin反馈说汤老师很会教，他觉得学物理也没那么难了。",
+        "content": "〔G 同学〕反馈说汤老师很会教，他觉得学物理也没那么难了。",
         "avatar": "/avatars/thumbs/22.svg"
       },
       {
@@ -352,6 +520,14 @@ export const teacherFeedbackByName: Record<string, TeacherFeedbackProfile> =
         "reviewerType": "parent",
         "date": "2026年5月",
         "content": "老师很会根据孩子的兴趣点来引导孩子，至少孩子会和老师有沟通，愿意表达自己的想法，老师也很耐心",
+        "avatar": "/avatars/thumbs/06.svg"
+      },
+      {
+        "id": "8880d30e18c4",
+        "author": "袁同学",
+        "reviewerType": "student",
+        "date": "2026年5月",
+        "content": "幽默",
         "avatar": "/avatars/thumbs/06.svg"
       },
       {
@@ -383,7 +559,7 @@ export const teacherFeedbackByName: Record<string, TeacherFeedbackProfile> =
         "author": "陈同学家长",
         "reviewerType": "parent",
         "date": "2026年4月",
-        "content": "有问题能马上沟通，知道陈继淞学习缺点，",
+        "content": "有问题能马上沟通，知道〔陈同学〕学习缺点。",
         "avatar": "/avatars/thumbs/18.svg"
       },
       {
@@ -392,6 +568,14 @@ export const teacherFeedbackByName: Record<string, TeacherFeedbackProfile> =
         "reviewerType": "student",
         "date": "2026年4月",
         "content": "讲课很认真",
+        "avatar": "/avatars/thumbs/22.svg"
+      },
+      {
+        "id": "bca880f28aa9",
+        "author": "G 同学家长",
+        "reviewerType": "parent",
+        "date": "2026年4月",
+        "content": "认真",
         "avatar": "/avatars/thumbs/22.svg"
       },
       {
@@ -407,7 +591,7 @@ export const teacherFeedbackByName: Record<string, TeacherFeedbackProfile> =
         "author": "陈同学家长",
         "reviewerType": "parent",
         "date": "2026年3月",
-        "content": "和陈继淞的沟通比较好，给他的规划也比较明确，就是平时的学习和作业，严格要求他。",
+        "content": "和〔陈同学〕的沟通比较好，给他的规划也比较明确，就是平时的学习和作业，严格要求他。",
         "avatar": "/avatars/thumbs/18.svg"
       },
       {
@@ -417,6 +601,14 @@ export const teacherFeedbackByName: Record<string, TeacherFeedbackProfile> =
         "date": "2026年3月",
         "content": "认真的教学态度，耐心地教导方式，良好的沟通能力。",
         "avatar": "/avatars/thumbs/13.svg"
+      },
+      {
+        "id": "453e8e9ab264",
+        "author": "陈同学",
+        "reviewerType": "student",
+        "date": "2026年3月",
+        "content": "活泼",
+        "avatar": "/avatars/thumbs/24.svg"
       },
       {
         "id": "d135f0a1f372",
@@ -473,6 +665,14 @@ export const teacherFeedbackByName: Record<string, TeacherFeedbackProfile> =
         "date": "2026年1月",
         "content": "对孩子的学习进度盯得很紧，且学习计划规划地相当完善。是位认真负责的好老师",
         "avatar": "/avatars/thumbs/08.svg"
+      },
+      {
+        "id": "d5049df9c2d9",
+        "author": "J 同学家长",
+        "reviewerType": "parent",
+        "date": "2026年1月",
+        "content": "负责",
+        "avatar": "/avatars/thumbs/02.svg"
       }
     ]
   },
@@ -483,12 +683,12 @@ export const teacherFeedbackByName: Record<string, TeacherFeedbackProfile> =
     "reviewCount": 3,
     "reviews": [
       {
-        "id": "d0882551e4f5",
-        "author": "学生家长",
-        "reviewerType": "parent",
-        "date": "2026年9月",
-        "content": "有些时候会拼错了单词，但对知识点讲解和课后反馈都很好。",
-        "avatar": "/avatars/thumbs/21.svg"
+        "id": "570d8b524888",
+        "author": "J 同学",
+        "reviewerType": "student",
+        "date": "2026年11月",
+        "content": "王老师可以多说点英文，因为学校那边还是用英文的",
+        "avatar": "/avatars/thumbs/14.svg"
       },
       {
         "id": "809e0e3afc4b",
@@ -528,7 +728,7 @@ export const teacherFeedbackByName: Record<string, TeacherFeedbackProfile> =
       "position": 50,
       "responseCount": 2
     },
-    "reviewCount": 1,
+    "reviewCount": 2,
     "reviews": [
       {
         "id": "38cfd3706673",
@@ -537,6 +737,14 @@ export const teacherFeedbackByName: Record<string, TeacherFeedbackProfile> =
         "date": "2026年8月",
         "content": "老师课讲得很好，高水平下进一步提升很大，改进建议没有什么了",
         "avatar": "/avatars/thumbs/18.svg"
+      },
+      {
+        "id": "4814246bf3c5",
+        "author": "柴同学",
+        "reviewerType": "student",
+        "date": "2026年7月",
+        "content": "很适合高水平拔高，上完感觉上限上去了。基础知识吸收很快，个人遇到比较难的知识点老师也慢得下来给我讲机理。",
+        "avatar": "/avatars/thumbs/24.svg"
       }
     ]
   },
@@ -553,7 +761,7 @@ export const teacherFeedbackByName: Record<string, TeacherFeedbackProfile> =
       "position": 55,
       "responseCount": 73
     },
-    "reviewCount": 18,
+    "reviewCount": 23,
     "reviews": [
       {
         "id": "63f87fc8a5d9",
@@ -570,6 +778,22 @@ export const teacherFeedbackByName: Record<string, TeacherFeedbackProfile> =
         "date": "2026年5月",
         "content": "认真讲课",
         "avatar": "/avatars/thumbs/22.svg"
+      },
+      {
+        "id": "5cf420867095",
+        "author": "袁同学家长",
+        "reviewerType": "parent",
+        "date": "2026年5月",
+        "content": "作业能否布置一周的量，这样每天都有的做，可以起到复习的作用",
+        "avatar": "/avatars/thumbs/06.svg"
+      },
+      {
+        "id": "06f8e28d0538",
+        "author": "袁同学",
+        "reviewerType": "student",
+        "date": "2026年5月",
+        "content": "严谨",
+        "avatar": "/avatars/thumbs/06.svg"
       },
       {
         "id": "fb92557a9945",
@@ -604,12 +828,36 @@ export const teacherFeedbackByName: Record<string, TeacherFeedbackProfile> =
         "avatar": "/avatars/thumbs/22.svg"
       },
       {
+        "id": "3c2638f449ce",
+        "author": "杨同学家长",
+        "reviewerType": "parent",
+        "date": "2026年4月",
+        "content": "可以再布置一些课后习题来巩固加深知识点的记忆",
+        "avatar": "/avatars/thumbs/19.svg"
+      },
+      {
         "id": "7abef9c0f222",
         "author": "G 同学",
         "reviewerType": "student",
         "date": "2026年3月",
         "content": "资料给的很足",
         "avatar": "/avatars/thumbs/22.svg"
+      },
+      {
+        "id": "a9bb1cb5dff0",
+        "author": "顾同学家长",
+        "reviewerType": "parent",
+        "date": "2026年3月",
+        "content": "临近考试，希望能Push下孩子一起努力拼一下",
+        "avatar": "/avatars/thumbs/23.svg"
+      },
+      {
+        "id": "40b1a61d884c",
+        "author": "袁同学",
+        "reviewerType": "student",
+        "date": "2026年3月",
+        "content": "知识多",
+        "avatar": "/avatars/thumbs/06.svg"
       },
       {
         "id": "fe730768cddd",
@@ -762,8 +1010,16 @@ export const teacherFeedbackByName: Record<string, TeacherFeedbackProfile> =
     "classStyle": null,
     "teachingPace": null,
     "classroomInteraction": null,
-    "reviewCount": 2,
+    "reviewCount": 5,
     "reviews": [
+      {
+        "id": "3766097001bf",
+        "author": "刘同学家长",
+        "reviewerType": "parent",
+        "date": "2026年10月",
+        "content": "可以在讲解中穿插一些英语口语对话",
+        "avatar": "/avatars/thumbs/07.svg"
+      },
       {
         "id": "d311d63df635",
         "author": "学生家长",
@@ -779,6 +1035,22 @@ export const teacherFeedbackByName: Record<string, TeacherFeedbackProfile> =
         "date": "2026年9月",
         "content": "想办法延长小朋友专注的时间。",
         "avatar": "/avatars/thumbs/09.svg"
+      },
+      {
+        "id": "ff185feaf69e",
+        "author": "边同学家长",
+        "reviewerType": "parent",
+        "date": "2026年9月",
+        "content": "课后作业有点少，可以留一些作业以巩固课堂知识。",
+        "avatar": "/avatars/thumbs/23.svg"
+      },
+      {
+        "id": "b6c5c4ed54f5",
+        "author": "陈同学",
+        "reviewerType": "student",
+        "date": "2026年4月",
+        "content": "老师讲课很幽默风趣，知识点与日常生活的例子结合的很巧妙，更容易让我理解并掌握，也能结合我的上课和学习习惯针对教学，非常喜欢马老师",
+        "avatar": "/avatars/thumbs/14.svg"
       }
     ]
   },
@@ -900,8 +1172,48 @@ export const teacherFeedbackByName: Record<string, TeacherFeedbackProfile> =
       "position": 68,
       "responseCount": 47
     },
-    "reviewCount": 12,
+    "reviewCount": 20,
     "reviews": [
+      {
+        "id": "98ef066dbb3f",
+        "author": "S 同学家长",
+        "reviewerType": "parent",
+        "date": "2026年11月",
+        "content": "孩子是没有经验但必须要掌舵的船长，家长和团队的老师们，就是孩子最信任的水手们。希望我们一起合作，一路相伴，把船长稳稳当当的送上远行的航程。",
+        "avatar": "/avatars/thumbs/02.svg"
+      },
+      {
+        "id": "2be5055ebcd0",
+        "author": "S 同学家长",
+        "reviewerType": "parent",
+        "date": "2026年10月",
+        "content": "和授课老师的沟通很充分，我们继续保持这样的节奏。",
+        "avatar": "/avatars/thumbs/02.svg"
+      },
+      {
+        "id": "1f6b98605c42",
+        "author": "C 同学家长",
+        "reviewerType": "parent",
+        "date": "2026年9月",
+        "content": "希望课后能够及时布置作业。",
+        "avatar": "/avatars/thumbs/03.svg"
+      },
+      {
+        "id": "af7546738eed",
+        "author": "S 同学家长",
+        "reviewerType": "parent",
+        "date": "2026年9月",
+        "content": "各位老师与我平时一直保持紧密的沟通，为〔S 同学〕定制适合她的学习内容和节奏。我们继续合作，静待花开。",
+        "avatar": "/avatars/thumbs/02.svg"
+      },
+      {
+        "id": "ccd8b4d3efac",
+        "author": "宣同学",
+        "reviewerType": "student",
+        "date": "2026年9月",
+        "content": "没有可以改进的了，教学内容很有用",
+        "avatar": "/avatars/thumbs/23.svg"
+      },
       {
         "id": "f7f174e57baf",
         "author": "学生家长",
@@ -941,6 +1253,22 @@ export const teacherFeedbackByName: Record<string, TeacherFeedbackProfile> =
         "date": "2026年4月",
         "content": "想办法激励我们",
         "avatar": "/avatars/thumbs/23.svg"
+      },
+      {
+        "id": "ee173499ee42",
+        "author": "杨同学家长",
+        "reviewerType": "parent",
+        "date": "2026年4月",
+        "content": "希望老师能帮助她建立对英语学科的信心，并提高她的学科兴趣，最终转化成主动学习而不只是课上认真的交任务心态",
+        "avatar": "/avatars/thumbs/19.svg"
+      },
+      {
+        "id": "f6aa095e70d0",
+        "author": "R 同学",
+        "reviewerType": "student",
+        "date": "2026年3月",
+        "content": "幽默",
+        "avatar": "/avatars/thumbs/09.svg"
       },
       {
         "id": "f78c203484d9",
@@ -997,6 +1325,14 @@ export const teacherFeedbackByName: Record<string, TeacherFeedbackProfile> =
         "date": "2026年1月",
         "content": "因材施教",
         "avatar": "/avatars/thumbs/23.svg"
+      },
+      {
+        "id": "276b34ca9a89",
+        "author": "M 同学家长",
+        "reviewerType": "parent",
+        "date": "2026年1月",
+        "content": "专业",
+        "avatar": "/avatars/thumbs/09.svg"
       }
     ]
   },
@@ -1013,8 +1349,32 @@ export const teacherFeedbackByName: Record<string, TeacherFeedbackProfile> =
       "position": 56,
       "responseCount": 39
     },
-    "reviewCount": 4,
+    "reviewCount": 10,
     "reviews": [
+      {
+        "id": "bbb3f1db5713",
+        "author": "C 同学家长",
+        "reviewerType": "parent",
+        "date": "2026年11月",
+        "content": "给学生做个较长的规划，帮助她稳步提升。",
+        "avatar": "/avatars/thumbs/21.svg"
+      },
+      {
+        "id": "427e6eccc69a",
+        "author": "C 同学家长",
+        "reviewerType": "parent",
+        "date": "2026年9月",
+        "content": "课后作业下达更快些，内容更丰富些。",
+        "avatar": "/avatars/thumbs/21.svg"
+      },
+      {
+        "id": "a2f382a1166a",
+        "author": "C 同学家长",
+        "reviewerType": "parent",
+        "date": "2026年8月",
+        "content": "可以作为长期辅导，主动平时的跟进，设定学生阶段性的提升目标。",
+        "avatar": "/avatars/thumbs/21.svg"
+      },
       {
         "id": "71500a0ebb85",
         "author": "C 同学家长",
@@ -1032,6 +1392,14 @@ export const teacherFeedbackByName: Record<string, TeacherFeedbackProfile> =
         "avatar": "/avatars/thumbs/16.svg"
       },
       {
+        "id": "c767dd5a5a44",
+        "author": "M 同学",
+        "reviewerType": "student",
+        "date": "2026年2月",
+        "content": "挺好的，随机应变能力很强，我问到哪里都能有个答案",
+        "avatar": "/avatars/thumbs/23.svg"
+      },
+      {
         "id": "cdcbd0416c86",
         "author": "V 同学家长",
         "reviewerType": "parent",
@@ -1046,6 +1414,22 @@ export const teacherFeedbackByName: Record<string, TeacherFeedbackProfile> =
         "date": "2026年1月",
         "content": "认真 细心 周到",
         "avatar": "/avatars/thumbs/23.svg"
+      },
+      {
+        "id": "fe4bc5994cd8",
+        "author": "C 同学家长",
+        "reviewerType": "parent",
+        "date": "2026年1月",
+        "content": "可以给学生建立长期的规划指导。",
+        "avatar": "/avatars/thumbs/21.svg"
+      },
+      {
+        "id": "6cd1c2ce0d16",
+        "author": "L 同学家长",
+        "reviewerType": "parent",
+        "date": "2026年1月",
+        "content": "孩子到林老师这儿上没多久课，能明显感觉到林老师特别有亲和力。目前还在磨合适应阶段，先不做太多评价，期待后续越来越好！",
+        "avatar": "/avatars/thumbs/20.svg"
       }
     ]
   },
@@ -1053,8 +1437,24 @@ export const teacherFeedbackByName: Record<string, TeacherFeedbackProfile> =
     "classStyle": null,
     "teachingPace": null,
     "classroomInteraction": null,
-    "reviewCount": 1,
+    "reviewCount": 3,
     "reviews": [
+      {
+        "id": "4ca7f1ece415",
+        "author": "G 同学家长",
+        "reviewerType": "parent",
+        "date": "2026年10月",
+        "content": "上完课，Kevin老师有及时的给我反馈，我觉得很清楚。",
+        "avatar": "/avatars/thumbs/22.svg"
+      },
+      {
+        "id": "190649ab0c56",
+        "author": "G 同学家长",
+        "reviewerType": "parent",
+        "date": "2026年10月",
+        "content": "希望在〔G 同学〕写作方面针对学校所要求的进行提高",
+        "avatar": "/avatars/thumbs/22.svg"
+      },
       {
         "id": "9698d0dc9e56",
         "author": "学生家长",
@@ -1069,8 +1469,17 @@ export const teacherFeedbackByName: Record<string, TeacherFeedbackProfile> =
     "classStyle": null,
     "teachingPace": null,
     "classroomInteraction": null,
-    "reviewCount": 0,
-    "reviews": []
+    "reviewCount": 1,
+    "reviews": [
+      {
+        "id": "fc328eac6612",
+        "author": "边同学家长",
+        "reviewerType": "parent",
+        "date": "2026年9月",
+        "content": "希望能将教学进度及课后反馈及时与家长沟通，并可以适量留一些课后练习",
+        "avatar": "/avatars/thumbs/23.svg"
+      }
+    ]
   },
   "王储君": {
     "classStyle": {
@@ -1189,7 +1598,7 @@ export const teacherFeedbackByName: Record<string, TeacherFeedbackProfile> =
         "author": "李同学家长",
         "reviewerType": "parent",
         "date": "2026年4月",
-        "content": "反馈及时详细且能抓住重点。后续也可以给雨桐更多可以回溯的要求，让她执行得更有力度",
+        "content": "反馈及时详细且能抓住重点。后续也可以给〔李同学〕更多可以回溯的要求，让她执行得更有力度",
         "avatar": "/avatars/thumbs/10.svg"
       },
       {

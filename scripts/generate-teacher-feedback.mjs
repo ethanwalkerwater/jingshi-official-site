@@ -173,13 +173,9 @@ function replaceLiteral(value, search, replacement) {
   return value.replaceAll(target, replacement);
 }
 
-function redactStudentName(value, studentName, normalizedStudentName, reviewerType) {
-  const replacement =
-    reviewerType === "parent"
-      ? "孩子"
-      : reviewerType === "student"
-        ? "我"
-        : "学员";
+// 正文里的学生名换成和署名一致的称呼并加六角括号，读者能看出这里原本是名字、做过处理。
+function redactStudentName(value, studentName, normalizedStudentName) {
+  const replacement = `〔${anonymizeReviewer(studentName || normalizedStudentName, "student")}〕`;
   const candidates = new Set(
     [studentName, normalizedStudentName]
       .flatMap((name) => {
@@ -433,6 +429,7 @@ for (const row of rows) {
   const studentName = String(row[columns.student] ?? "").trim();
   const submittedAt = String(row[columns.submittedAt] ?? "").trim();
   const reviewerType = detectReviewerType(row);
+  const publicContent = redactStudentName(content, studentName, studentName);
   teacherData.reviews.push({
     id: stableHash(
       `${teacher}|${row[columns.id] ?? ""}|${submittedAt}|${content}`,
@@ -440,7 +437,7 @@ for (const row of rows) {
     author: anonymizeReviewer(studentName, reviewerType),
     reviewerType,
     date: formatMonth(submittedAt),
-    content,
+    content: publicContent,
     avatar: avatarPath(studentName),
     sortTime: timestamp(submittedAt),
   });
@@ -506,10 +503,9 @@ for (const supplementalSourcePath of supplementalSourcePaths) {
       normalizeSupplementalReview(rawSuggestion),
       studentName,
       normalizedStudentName,
-      reviewerType,
     )
       .replace(
-        /^感觉孩子这个阶段比较难管，对于学习态度，自主性不是很高。/,
+        /^感觉\S{1,12}?这个阶段比较难管，对于学习态度，自主性不是很高。/,
         "",
       )
       .replace(/^我是希望/, "希望")
@@ -524,12 +520,7 @@ for (const supplementalSourcePath of supplementalSourcePaths) {
       id: stableHash(
         `${teacher}|monthly|${submittedAt}|${normalizedStudentName}|${content}`,
       ).slice(0, 12),
-      author:
-        reviewerType === "parent"
-          ? "学生家长"
-          : reviewerType === "student"
-            ? "匿名同学"
-            : "匿名反馈",
+      author: anonymizeReviewer(studentName || normalizedStudentName, reviewerType),
       reviewerType,
       date: formatMonth(submittedAt),
       content,
