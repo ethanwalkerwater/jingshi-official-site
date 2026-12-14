@@ -1,7 +1,7 @@
 import { teacherFeedbackByName } from "./teacher-feedback.generated";
 import type { TeacherPreferenceSignal } from "./teacher-feedback";
 
-export type Subject = "数学" | "物理" | "化学" | "经济" | "英语";
+export type Subject = "数学" | "物理" | "化学" | "理科" | "经济" | "英语";
 
 export interface TeacherRatings {
   /** 学习提升效果 1-5 */
@@ -31,7 +31,7 @@ export interface Teacher {
   /** 性别（用于名师页筛选） */
   gender: "男" | "女";
   /** 头像路径，位于 /public/teachers 下 */
-  photo: string;
+  photo: string | null;
   /** 学历（卡片用，简短，主要院校） */
   degree: string;
   /** 教学时长 / 经验亮点（卡片用，简短） */
@@ -249,6 +249,22 @@ const teacherProfiles = [
       "熟悉各类国际课程考试；注重理论 + 题型结合，系统梳理考点与易错点；性格温和耐心，尤擅低龄段理科思维培养与学习习惯建立；拥有 10 年留美与科研背景，可为学生提供学术规划与升学策略指导。",
     ratings: { improvement: 4.795, responsibility: 4.962, charisma: 4.878 },
     overall: 4.878,
+  },
+  {
+    name: "蒋思芸",
+    gender: "女",
+    subject: "理科",
+    photo: null,
+    degree: "剑桥化学工程硕士",
+    hours: "留英 14 年",
+    courses:
+      "ESAT 数理化 · TMUA · A-Level / GCSE 化学 · A-Level / GCSE 物理 · A-Level / GCSE 数学 · AP 化学 · SPC / BPhO · 物理碗 · ASOP · CCC / UKChO · SMC / JMO · 欧几里得 · AMC 8/10/12",
+    education:
+      "获剑桥大学化学工程学士、硕士学位及巴斯大学金融硕士学位。高中就读于英国，曾在英国学习和工作 14 年，雅思 7.5 分。",
+    style:
+      "有 2 年教学经验。先找出学生在哪一步遇到困难，再根据基础调整教学内容，串联相关知识点，通过拓展问题激发学生主动探索的兴趣。以往基础薄弱的学生平均提升两个等级，考前冲刺或补考的学生平均提升一个等级。所带学生参加 BPhO 均获奖，参加 UKChO 均获金奖，多名学生通过 AMC 晋级 AIME。参加 ESAT 的学生均取得 7 分及以上成绩，并获得英国 G5 院校面试邀请。",
+    ratings: { improvement: null, responsibility: null, charisma: null },
+    overall: null,
   },
   {
     name: "刘艳阳",
@@ -520,7 +536,7 @@ export async function getTeachers(): Promise<Teacher[]> {
 }
 
 /** 学科顺序（用于名师页筛选与分组展示） */
-export const subjectOrder: Subject[] = ["数学", "物理", "化学", "经济", "英语"];
+export const subjectOrder: Subject[] = ["数学", "物理", "化学", "理科", "经济", "英语"];
 
 /** 菁仕严选老师：仅展示师资信息；暂不展示照片、评分、课堂体验与评价。 */
 export interface SelectedTeacher

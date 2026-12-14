@@ -12,7 +12,7 @@ export function GET() {
       name: t.name,
       pool: "名师" as const,
       subject: t.subject,
-      photo: `https://jsjy.asia${t.photo}`,
+      photo: t.photo ? `https://jsjy.asia${t.photo}` : null,
       degree: t.degree,
       hours: t.hours,
       courses: t.courses,

@@ -59,9 +59,7 @@ export async function generateMetadata({
   const description = `${t.name}，${t.degree}。${t.style.slice(0, 60)}`;
   // 分享老师详情页时，微信卡片缩略图使用老师照片
   // （photo 为 webp，微信缩略图对 webp 支持不可靠，构建时已生成同名 jpg 副本）
-  const ogImage = t.photo
-    .replace("/teachers/", "/og/teachers/")
-    .replace(/\.webp$/, ".jpg");
+  const ogImage = t.photo?.replace("/teachers/", "/og/teachers/").replace(/\.webp$/, ".jpg") ?? "/og/cover.png";
   // 微信卡片：标题 ≤16 字不带学科；描述 = 学位句 + 教学特点首句，≤36 字，
   // 超长时只保留学位句，保证完整句子、句号结尾、绝不半截截断
   const ogTitle = `${t.name}｜${site.name}`;
@@ -178,7 +176,7 @@ export default async function TeacherDetail({
           <div className="detail-grid">
             <aside className="detail-aside">
               <div className="detail-photo-shell">
-                {full ? (
+                {full?.photo ? (
                   <div
                     className="detail-photo"
                     style={{ backgroundImage: `url("${full.photo}")` }}

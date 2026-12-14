@@ -61,14 +61,18 @@ export default function TeacherCard({
   return (
     <Link href={href} className="teacher" onClick={openOnDesktop}>
       <div className="teacher-photo">
-        <img
-          src={teacher.photo}
-          alt={`${teacher.name}老师`}
-          loading="lazy"
-          decoding="async"
-          width={591}
-          height={827}
-        />
+        {teacher.photo ? (
+          <img
+            src={teacher.photo}
+            alt={`${teacher.name}老师`}
+            loading="lazy"
+            decoding="async"
+            width={591}
+            height={827}
+          />
+        ) : (
+          <PhotoPending name={teacher.name} />
+        )}
         <span
           className={`teacher-badge${overallScore === null ? " no-score" : ""}`}
           aria-label={overallScore === null ? "暂无综合评分" : `综合评分 ${overallScore}`}
