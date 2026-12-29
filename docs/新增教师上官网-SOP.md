@@ -34,8 +34,9 @@
 
 暂无照片时将 `photo` 填为 `null`。名师列表和详情页沿用姓氏占位图，微信分享使用官网封面，老师分享接口返回 `null`。补照片时将 `photo` 改为对应 WebP 路径，并同时提供两个文件。
 
-1. `public/teachers/<学科>-<姓名>.webp`：卡片和详情页使用。
+1. `public/teachers/<学科>-<姓名>.webp`：详情页使用（`591 × 827`）。
 2. `public/og/teachers/<学科>-<姓名>.jpg`：微信 / Open Graph 分享使用。
+3. `public/teachers/cards/<学科>-<姓名>.webp`：名师列表和首页卡片专用图（`591 × 621` 原生分辨率顶部裁切），新增或替换肖像后运行 `npm run data:thumbs` 自动生成并更新哈希清单 `src/data/teacher-card-versions.generated.ts`。
 
 当前全部教师图片都是 `591 × 827`，竖版、人物居中偏上。建议 WebP 小于 100 KB、JPG 小于 150 KB。转换后必须人工检查头顶、手臂和衣着没有被错误裁切。
 

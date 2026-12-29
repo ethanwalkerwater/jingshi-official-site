@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { site } from "@/data/site";
 import { BookingButton } from "./booking";
+import { BrandLogo } from "./BrandLogo";
 import { IconMenu, IconX } from "./icons";
 
 const navLinks = [
@@ -38,7 +39,7 @@ export default function Header() {
         <div className="wrap header-inner">
           <Link href="/" className="brand" aria-label={site.name}>
             <span className="brand-mark">
-              <img src="/logo-blue.svg" alt={`${site.name} ${site.nameEn}`} />
+              <BrandLogo variant="blue" />
             </span>
             <span className="brand-word">
               <span className="zh">{site.name}</span>

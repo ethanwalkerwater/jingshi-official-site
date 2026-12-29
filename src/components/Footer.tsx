@@ -1,4 +1,5 @@
 import { site, campuses } from "@/data/site";
+import { BrandLogo } from "./BrandLogo";
 import { IconChat, IconPhone } from "./icons";
 
 /** 页脚：全站唯一保留深色的区域（ink 底） */
@@ -10,7 +11,7 @@ export default function Footer() {
           <div className="footer-brand">
             <span className="brand">
               <span className="brand-mark">
-                <img src="/logo-white.svg" alt={`${site.name} ${site.nameEn}`} />
+                <BrandLogo variant="white" />
               </span>
               <span className="brand-word">
                 <span className="zh">{site.name}</span>
@@ -49,7 +50,14 @@ export default function Footer() {
               </li>
             </ul>
             <div className="footer-qr">
-              <img src={site.contact.wechatQr} alt="菁仕教育官方微信二维码" />
+              <img
+                src={site.contact.wechatQr}
+                alt="菁仕教育官方微信二维码"
+                width={400}
+                height={400}
+                loading="lazy"
+                decoding="async"
+              />
               <span>扫码添加官方微信</span>
             </div>
           </div>

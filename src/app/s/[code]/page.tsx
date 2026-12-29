@@ -1,8 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { preload } from "react-dom";
 import { site } from "@/data/site";
 import { getShares, SHARE_CODE } from "@/data/shares";
-import { getTeachers, selectedTeachers } from "@/data/teachers";
+import {
+  getTeachers,
+  selectedTeachers,
+  toSelectedTeacherCard,
+  toTeacherCard,
+} from "@/data/teachers";
 import TeacherCard, { SelectedTeacherCard } from "@/components/TeacherCard";
 import { BookingButton } from "@/components/booking";
 
@@ -47,11 +53,21 @@ export default async function SharePage({ params }: { params: Promise<{ code: st
   }
 
   const teachers = await getTeachers();
-  const byName = new Map<string, { kind: "teacher"; t: (typeof teachers)[number] } | { kind: "selected"; t: (typeof selectedTeachers)[number] }>();
-  for (const t of teachers) byName.set(t.name, { kind: "teacher", t });
-  for (const t of selectedTeachers) byName.set(t.name, { kind: "selected", t });
+  const byName = new Map<
+    string,
+    | { kind: "teacher"; t: ReturnType<typeof toTeacherCard> }
+    | { kind: "selected"; t: ReturnType<typeof toSelectedTeacherCard> }
+  >();
+  for (const t of teachers) byName.set(t.name, { kind: "teacher", t: toTeacherCard(t) });
+  for (const t of selectedTeachers) byName.set(t.name, { kind: "selected", t: toSelectedTeacherCard(t) });
   // 官网上已经删掉的老师（离职）直接不显示
   const cards = share.teachers.map((name) => byName.get(name)).filter((card) => card !== undefined);
+
+  for (const card of cards.slice(0, 4)) {
+    if (card.kind === "teacher" && card.t.cardPhoto) {
+      preload(card.t.cardPhoto, { as: "image", fetchPriority: "high" });
+    }
+  }
 
   return (
     <>
@@ -71,9 +87,13 @@ export default async function SharePage({ params }: { params: Promise<{ code: st
       <section className="section faculty-list">
         <div className="wrap">
           <div className="fac-grid">
-            {cards.map((card) =>
+            {cards.map((card, index) =>
               card.kind === "teacher" ? (
-                <TeacherCard key={card.t.name} teacher={card.t} />
+                <TeacherCard
+                  key={card.t.name}
+                  teacher={card.t}
+                  priority={index < 4 ? "high" : "eager"}
+                />
               ) : (
                 <SelectedTeacherCard key={card.t.name} teacher={card.t} />
               ),

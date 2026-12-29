@@ -1,7 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import { avgScore, type SelectedTeacher, type Teacher } from "@/data/teachers";
+import {
+  avgScore,
+  type SelectedTeacherCardItem,
+  type TeacherCardItem,
+} from "@/data/teacher-card";
 import { IconStar, IconBolt } from "./icons";
 
 export type TeacherCardScoreMetric =
@@ -42,9 +46,11 @@ function openOnDesktop(e: React.MouseEvent<HTMLAnchorElement>) {
 export default function TeacherCard({
   teacher,
   scoreMetric = "overall",
+  priority = "eager",
 }: {
-  teacher: Teacher;
+  teacher: TeacherCardItem;
   scoreMetric?: TeacherCardScoreMetric;
+  priority?: "high" | "eager" | "lazy";
 }) {
   const href = `/teachers/${encodeURIComponent(teacher.name)}`;
   const overallScore = avgScore(teacher);
@@ -59,16 +65,17 @@ export default function TeacherCard({
     .slice(0, 2);
 
   return (
-    <Link href={href} className="teacher" onClick={openOnDesktop}>
+    <Link href={href} prefetch={false} className="teacher" onClick={openOnDesktop}>
       <div className="teacher-photo">
-        {teacher.photo ? (
+        {teacher.cardPhoto ? (
           <img
-            src={teacher.photo}
+            src={teacher.cardPhoto}
             alt={`${teacher.name}老师`}
-            loading="lazy"
-            decoding="async"
+            loading={priority === "lazy" ? "lazy" : "eager"}
+            decoding={priority === "high" ? "sync" : "async"}
+            fetchPriority={priority === "high" ? "high" : "auto"}
             width={591}
-            height={827}
+            height={621}
           />
         ) : (
           <PhotoPending name={teacher.name} />
@@ -125,7 +132,7 @@ export function PhotoPending({ name }: { name: string }) {
 }
 
 /** 菁仕严选老师卡片：与名师卡片同一版式，不显示评分。 */
-export function SelectedTeacherCard({ teacher }: { teacher: SelectedTeacher }) {
+export function SelectedTeacherCard({ teacher }: { teacher: SelectedTeacherCardItem }) {
   const courses = teacher.courses
     .split("·")
     .map((course) => course.trim())
@@ -134,6 +141,7 @@ export function SelectedTeacherCard({ teacher }: { teacher: SelectedTeacher }) {
   return (
     <Link
       href={`/teachers/${encodeURIComponent(teacher.name)}`}
+      prefetch={false}
       className="teacher"
       onClick={openOnDesktop}
     >

@@ -159,7 +159,8 @@ button {
   align-items: center;
 }
 /* logo 只设高度，宽度自适应，保持 286:276 原始比例，禁止拉伸 */
-.brand-mark img {
+.brand-mark img,
+.brand-mark svg {
   height: 40px;
   width: auto;
   flex: none;
@@ -832,7 +833,8 @@ button {
   color: rgba(251, 250, 247, 0.55);
 }
 /* 深色页脚内复用蓝色 logo 的反白版本 */
-.footer-brand .brand-mark img {
+.footer-brand .brand-mark img,
+.footer-brand .brand-mark svg {
   height: 36px;
 }
 .footer-brand p {
@@ -1257,10 +1259,18 @@ button {
   border: 1px solid var(--line);
   width: 100%;
 }
+.detail-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+}
 .detail-photo .detail-score {
   position: absolute;
   top: 12px;
   right: 12px;
+  z-index: 2;
   display: flex;
   flex-direction: column;
   align-items: center;

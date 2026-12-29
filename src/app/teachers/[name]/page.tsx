@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { preload } from "react-dom";
 import {
   getTeachers,
   staticTeachers,
@@ -151,6 +152,9 @@ export default async function TeacherDetail({
   const full = findTeacher(name, await getTeachers());
   const t = full ?? findSelectedTeacher(name);
   if (!t) notFound();
+  if (full?.photo) {
+    preload(full.photo, { as: "image", fetchPriority: "high" });
+  }
   const displayName = full ? `${t.name}老师` : t.name;
   const feedback = teacherFeedbackByName[t.name];
   const reviews = feedback?.reviews ?? [];
@@ -177,12 +181,15 @@ export default async function TeacherDetail({
             <aside className="detail-aside">
               <div className="detail-photo-shell">
                 {full?.photo ? (
-                  <div
-                    className="detail-photo"
-                    style={{ backgroundImage: `url("${full.photo}")` }}
-                    role="img"
-                    aria-label={displayName}
-                  >
+                  <div className="detail-photo">
+                    <img
+                      src={full.photo}
+                      alt={displayName}
+                      width={591}
+                      height={827}
+                      fetchPriority="high"
+                      decoding="sync"
+                    />
                     <span className={`detail-score${overallScore === null ? " no-score" : ""}`}>
                       <span className="s">{overallScore ?? "暂无"}</span>
                       <span className="l">综合评分</span>

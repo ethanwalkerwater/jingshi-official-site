@@ -1,6 +1,7 @@
 import Link from "next/link";
+import { preload } from "react-dom";
 import { site, images, pillars, campuses, stats } from "@/data/site";
-import { getTeachers } from "@/data/teachers";
+import { getTeachers, toTeacherCard } from "@/data/teachers";
 import { customCourseNote } from "@/data/courses";
 import { BookingButton } from "@/components/booking";
 import CourseExplorer from "@/components/CourseExplorer";
@@ -17,7 +18,8 @@ export const revalidate = 86400;
 export default async function Home() {
   const teachers = await getTeachers();
   /** 首页 featured 名师：教师数据已按精确总分排序。 */
-  const featured = teachers.filter((t) => t.featured).slice(0, 8);
+  const featured = teachers.filter((t) => t.featured).slice(0, 8).map(toTeacherCard);
+  preload(images.hero, { as: "image", fetchPriority: "high" });
   return (
     <>
       {/* ① Hero（浅色，上文下图 / 桌面左文右图） */}
@@ -46,7 +48,14 @@ export default async function Home() {
             </p>
           </div>
           <div className="hero-img">
-            <img src={images.hero} alt="菁仕教育课堂场景" />
+            <img
+              src={images.hero}
+              alt="菁仕教育课堂场景"
+              width={1255}
+              height={941}
+              fetchPriority="high"
+              decoding="sync"
+            />
           </div>
         </div>
       </section>
@@ -59,8 +68,12 @@ export default async function Home() {
             <p>全职师资，均毕业于世界顶尖学府</p>
           </div>
           <div className="fac-grid">
-            {featured.map((t) => (
-              <TeacherCard key={t.name} teacher={t} />
+            {featured.map((t, index) => (
+              <TeacherCard
+                key={t.name}
+                teacher={t}
+                priority={index < 4 ? "high" : "eager"}
+              />
             ))}
           </div>
           <p className="fac-more">
@@ -128,6 +141,10 @@ export default async function Home() {
                 className="qr"
                 src={site.contact.wechatQr}
                 alt="菁仕教育微信二维码"
+                width={400}
+                height={400}
+                loading="lazy"
+                decoding="async"
               />
               <p className="qr-cap">扫码添加顾问</p>
               <p className="qr-sub qr-sub-desktop">打开微信扫一扫，添加顾问</p>

@@ -5,9 +5,8 @@ import {
   compareTeachers,
   subjectOrder,
   type Subject,
-  type Teacher,
-} from "@/data/teachers";
-import { preferenceCategory } from "@/data/teacher-feedback";
+  type TeacherCardItem,
+} from "@/data/teacher-card";
 import { IconChevronDown } from "./icons";
 import TeacherCard, {
   type TeacherCardScoreMetric,
@@ -47,15 +46,15 @@ const sortLabels: Record<
 };
 
 function sortScore(
-  teacher: Teacher,
+  teacher: TeacherCardItem,
   sortBy: SortKey
 ): number | null {
   return sortBy === "overall" ? teacher.overall : teacher.ratings[sortBy];
 }
 
 function compareByScore(
-  a: Teacher,
-  b: Teacher,
+  a: TeacherCardItem,
+  b: TeacherCardItem,
   sortBy: SortKey
 ): number {
   const aScore = sortScore(a, sortBy);
@@ -79,7 +78,7 @@ interface Group {
   count?: (v: string) => number;
 }
 
-export default function FacultyGrid({ teachers }: { teachers: Teacher[] }) {
+export default function FacultyGrid({ teachers }: { teachers: TeacherCardItem[] }) {
   const [subject, setSubject] = useState<SubjectFilter>("全部");
   const [sortBy, setSortBy] = useState<SortKey>("overall");
   const [gender, setGender] = useState<GenderFilter>("全部");
@@ -107,15 +106,14 @@ export default function FacultyGrid({ teachers }: { teachers: Teacher[] }) {
   }, [openLabel]);
 
   const matchesFilters = (
-    teacher: Teacher,
+    teacher: TeacherCardItem,
     ignoredAxis?: PreferenceKey,
   ) =>
     (subject === "全部" || teacher.subject === subject) &&
     (gender === "全部" || teacher.gender === gender) &&
     preferenceAxes.every(({ key }) => {
       if (key === ignoredAxis || preferences[key] === "全部") return true;
-      const signal = teacher[key];
-      return signal !== null && preferenceCategory(signal.position) === preferences[key];
+      return teacher[key] === preferences[key];
     });
 
   const list = teachers
@@ -176,8 +174,7 @@ export default function FacultyGrid({ teachers }: { teachers: Teacher[] }) {
         teachers.filter((teacher) => {
           if (!matchesFilters(teacher, axis.key)) return false;
           if (v === "全部") return true;
-          const signal = teacher[axis.key];
-          return signal !== null && preferenceCategory(signal.position) === v;
+          return teacher[axis.key] === v;
         }).length,
     })),
   ];
@@ -294,8 +291,13 @@ export default function FacultyGrid({ teachers }: { teachers: Teacher[] }) {
 
       {list.length > 0 ? (
         <div className="fac-grid">
-          {list.map((t) => (
-            <TeacherCard key={t.name} teacher={t} scoreMetric={sortBy} />
+          {list.map((t, index) => (
+            <TeacherCard
+              key={t.name}
+              teacher={t}
+              scoreMetric={sortBy}
+              priority={index < 4 ? "high" : "eager"}
+            />
           ))}
         </div>
       ) : (

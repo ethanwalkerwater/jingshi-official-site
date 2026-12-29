@@ -6,6 +6,7 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
+  poweredByHeader: false,
   // 仓库目录名为中文，显式锁定根目录避免 Next 误判工作区根
   outputFileTracingRoot: __dirname,
   // 服务器自动部署先构建到 .next-build，成功后再换成 .next（scripts/auto-deploy.sh），构建失败不影响线上
@@ -37,6 +38,16 @@ const nextConfig = {
           {
             key: "Cache-Control",
             value: "public, max-age=2592000, stale-while-revalidate=86400",
+          },
+        ],
+      },
+      {
+        // 卡片缩略图带内容哈希查询串（?v=<sha256>），放在通用 .webp 规则之后覆盖为 1 年强缓存
+        source: "/teachers/cards/:path*",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, max-age=31536000, immutable",
           },
         ],
       },

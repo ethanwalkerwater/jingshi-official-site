@@ -1,16 +1,27 @@
 import { teacherFeedbackByName } from "./teacher-feedback.generated";
-import type { TeacherPreferenceSignal } from "./teacher-feedback";
+import { preferenceCategory, type TeacherPreferenceSignal } from "./teacher-feedback";
+import { teacherCardVersions } from "./teacher-card-versions.generated";
+import {
+  avgScore,
+  compareTeachers,
+  ratingScore,
+  subjectOrder,
+  type SelectedTeacherCardItem,
+  type Subject,
+  type TeacherCardItem,
+  type TeacherRatings,
+} from "./teacher-card";
 
-export type Subject = "数学" | "物理" | "化学" | "理科" | "经济" | "英语";
-
-export interface TeacherRatings {
-  /** 学习提升效果 1-5 */
-  improvement: number | null;
-  /** 责任心与服务态度 1-5 */
-  responsibility: number | null;
-  /** 个人魅力 1-5 */
-  charisma: number | null;
-}
+export {
+  avgScore,
+  compareTeachers,
+  ratingScore,
+  subjectOrder,
+  type SelectedTeacherCardItem,
+  type Subject,
+  type TeacherCardItem,
+  type TeacherRatings,
+};
 
 /** 雅思成绩单（学术类）上的分数；issued 为成绩单签发日期 */
 export interface IeltsScore {
@@ -65,24 +76,45 @@ type TeacherProfile = Omit<
   "classStyle" | "teachingPace" | "classroomInteraction"
 >;
 
-/** 网站角标四舍五入至一位小数，排序仍使用精确总分。 */
-export function avgScore(t: Teacher): string | null {
-  return t.overall === null ? null : t.overall.toFixed(1);
+/** 卡片专用图（591×621 原生分辨率裁切 WebP，带内容哈希，供长缓存与秒开） */
+export function teacherCardPhoto(photo: string | null): string | null {
+  if (!photo) return null;
+  const prefix = "/teachers/";
+  if (!photo.startsWith(prefix)) return photo;
+  const filename = photo.slice(prefix.length);
+  const version = teacherCardVersions[filename];
+  return version
+    ? `/teachers/cards/${filename}?v=${version}`
+    : `/teachers/cards/${filename}`;
 }
 
-/** 指标保留两位小数，避免抹去累计反馈中的有效差异。 */
-export function ratingScore(value: number | null): string {
-  return value === null ? "—" : value.toFixed(2);
+/** 转为精简卡片数据，避免将长文案/学历详情/样本数序列化到列表页 HTML */
+export function toTeacherCard(teacher: Teacher): TeacherCardItem {
+  return {
+    name: teacher.name,
+    subject: teacher.subject,
+    gender: teacher.gender,
+    cardPhoto: teacherCardPhoto(teacher.photo),
+    degree: teacher.degree,
+    hours: teacher.hours,
+    courses: teacher.courses,
+    ratings: teacher.ratings,
+    overall: teacher.overall,
+    classStyle: teacher.classStyle ? preferenceCategory(teacher.classStyle.position) : null,
+    teachingPace: teacher.teachingPace ? preferenceCategory(teacher.teachingPace.position) : null,
+    classroomInteraction: teacher.classroomInteraction
+      ? preferenceCategory(teacher.classroomInteraction.position)
+      : null,
+  };
 }
 
-/** 教师展示顺序：有评分者按精确总分降序；暂无评分者置后；同分按姓名升序。 */
-export function compareTeachers(a: Teacher, b: Teacher): number {
-  if (a.overall === null && b.overall !== null) return 1;
-  if (a.overall !== null && b.overall === null) return -1;
-  return (
-    (b.overall ?? 0) - (a.overall ?? 0) ||
-    a.name.localeCompare(b.name, "zh-CN", { sensitivity: "base" })
-  );
+export function toSelectedTeacherCard(teacher: SelectedTeacher): SelectedTeacherCardItem {
+  return {
+    name: teacher.name,
+    degree: teacher.degree,
+    hours: teacher.hours,
+    courses: teacher.courses,
+  };
 }
 
 /**
@@ -534,9 +566,6 @@ export async function getTeachers(): Promise<Teacher[]> {
     })
     .sort(compareTeachers);
 }
-
-/** 学科顺序（用于名师页筛选与分组展示） */
-export const subjectOrder: Subject[] = ["数学", "物理", "化学", "理科", "经济", "英语"];
 
 /** 菁仕严选老师：仅展示师资信息；暂不展示照片、评分、课堂体验与评价。 */
 export interface SelectedTeacher

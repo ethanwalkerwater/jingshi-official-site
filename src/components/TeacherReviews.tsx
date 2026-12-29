@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import { createPortal } from "react-dom";
 import {
   useEffect,
@@ -31,7 +30,7 @@ function ReviewItem({
   return (
     <article className={`student-review${modal ? " student-review-modal" : ""}`}>
       <header>
-        <Image src={review.avatar} width={42} height={42} alt="" />
+        <img src={review.avatar} width={42} height={42} alt="" loading="lazy" decoding="async" />
         <div>
           <div className="review-author">
             <strong>{review.author}</strong>
