@@ -254,7 +254,7 @@ const teacherProfiles = [
     name: "蒋思芸",
     gender: "女",
     subject: "理科",
-    photo: null,
+    photo: "/teachers/理科-蒋思芸.webp",
     degree: "剑桥化学工程硕士",
     hours: "留英 14 年",
     courses:
