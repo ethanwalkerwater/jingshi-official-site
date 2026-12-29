@@ -1,8 +1,8 @@
 /**
  * 把人工筛选过的评价合进 src/data/teacher-feedback.generated.ts（课堂偏向不动）。
  * 用法：node scripts/apply-reviewed-feedback.mjs "/绝对路径/reviewed.json"
- * reviewed.json：{ add: [{ key, teacher, reviewerType, author, date, content, avatarSeed }],
- *                  edit: { 评价id: 新正文 }, remove: [评价id] }
+ * reviewed.json：{ add: [{ key, teacher, reviewerType, author, date, content, avatarSeed, tone? }],
+ *                  edit: { 评价id: 新正文 }, setTone: { 评价id: "positive"|"suggestion"|"critical" }, remove: [评价id] }
  * 文件含学生原名（只用于算头像），放在仓库外，不提交。可重复执行，已加过的不会重复加。
  */
 import { createHash } from "node:crypto";
@@ -25,7 +25,22 @@ const publicTeacherNames = [
     .readFileSync(path.join(projectRoot, "src/data/teachers.ts"), "utf8")
     .matchAll(/^\s*name:\s*"([^"]+)",?$/gm),
 ].map((match) => match[1]);
-const { add = [], edit = {}, remove = [] } = JSON.parse(fs.readFileSync(inputPath, "utf8"));
+const {
+  add = [],
+  edit = {},
+  setTone = {},
+  remove = [],
+} = JSON.parse(fs.readFileSync(inputPath, "utf8"));
+
+const toneRank = { positive: 0, suggestion: 1, critical: 2 };
+const normalizeTone = (tone) => {
+  if (tone === undefined || tone === null || tone === "" || tone === "positive") {
+    return undefined;
+  }
+  if (tone === "suggestion" || tone === "critical") return tone;
+  throw new Error(`不支持的评价层级 tone：${tone}`);
+};
+const rankOfTone = (tone) => toneRank[tone ?? "positive"] ?? 0;
 
 const hash = (value) => createHash("sha256").update(value).digest("hex");
 const avatarPath = (seed) =>
@@ -36,6 +51,7 @@ const monthValue = (date) => {
 };
 
 let edited = 0;
+let retoneCount = 0;
 let removed = 0;
 let added = 0;
 for (const profile of Object.values(data)) {
@@ -46,6 +62,17 @@ for (const profile of Object.values(data)) {
     if (edit[review.id] && review.content !== edit[review.id]) {
       review.content = edit[review.id];
       edited += 1;
+    }
+    if (Object.prototype.hasOwnProperty.call(setTone, review.id)) {
+      const nextTone = normalizeTone(setTone[review.id]);
+      if (review.tone !== nextTone) {
+        if (nextTone) {
+          review.tone = nextTone;
+        } else {
+          delete review.tone;
+        }
+        retoneCount += 1;
+      }
     }
   }
 }
@@ -65,24 +92,31 @@ for (const item of add) {
   const reviews = data[item.teacher].reviews;
   const id = hash(`${item.teacher}|reviewed|${item.key}`).slice(0, 12);
   if (reviews.some((review) => review.id === id || review.content === item.content)) continue;
-  reviews.push({
+  const nextTone = normalizeTone(item.tone);
+  const nextReview = {
     id,
     author: item.author,
     reviewerType: item.reviewerType,
     date: item.date,
     content: item.content,
     avatar: avatarPath(item.avatarSeed),
-  });
+    ...(nextTone ? { tone: nextTone } : {}),
+  };
+  reviews.push(nextReview);
   added += 1;
 }
 
-// 按 teachers.ts 的顺序输出；同月保持原有先后（Array#sort 是稳定排序）。
+// 按 teachers.ts 的顺序输出；评价按 正面 → 建议 → 差评，同级按月份倒序（同月保持原有先后）。
 const output = Object.fromEntries(
   publicTeacherNames
     .filter((teacher) => data[teacher])
     .map((teacher) => {
       const profile = data[teacher];
-      profile.reviews.sort((a, b) => monthValue(b.date) - monthValue(a.date));
+      profile.reviews.sort(
+        (a, b) =>
+          rankOfTone(a.tone) - rankOfTone(b.tone) ||
+          monthValue(b.date) - monthValue(a.date),
+      );
       profile.reviewCount = profile.reviews.length;
       return [teacher, profile];
     }),
@@ -92,4 +126,6 @@ fs.writeFileSync(
   generatedPath,
   source.replace(/=\s*\{[\s\S]*\};\s*$/, `=\n  ${JSON.stringify(output, null, 2)};\n`),
 );
-console.log(`新增 ${added} 条，修改 ${edited} 条，撤下 ${removed} 条。`);
+console.log(
+  `新增 ${added} 条，修改 ${edited} 条，调整层级 ${retoneCount} 条，撤下 ${removed} 条。`,
+);

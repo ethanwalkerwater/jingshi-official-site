@@ -7,9 +7,11 @@ import {
   useRef,
   useState,
 } from "react";
-import type {
-  ReviewerType,
-  TeacherReview,
+import {
+  getPreviewReviews,
+  sortTeacherReviews,
+  type ReviewerType,
+  type TeacherReview,
 } from "@/data/teacher-feedback";
 import { IconX } from "./icons";
 
@@ -56,7 +58,9 @@ export function TeacherReviews({
   const openerRef = useRef<HTMLButtonElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
   const dialogRef = useRef<HTMLDivElement>(null);
-  const previewReviews = reviews.slice(0, PREVIEW_COUNT);
+  const orderedReviews = sortTeacherReviews(reviews);
+  const previewReviews = getPreviewReviews(orderedReviews, PREVIEW_COUNT);
+  const hasMoreReviews = orderedReviews.length > previewReviews.length;
 
   useEffect(() => {
     if (!isOpen) return;
@@ -98,26 +102,28 @@ export function TeacherReviews({
     };
   }, [isOpen]);
 
-  if (!reviews.length) {
+  if (!orderedReviews.length) {
     return <p className="detail-empty">暂无可公开的文字评价。</p>;
   }
 
   return (
     <>
-      <div className="student-reviews">
-        {previewReviews.map((review) => (
-          <ReviewItem review={review} key={review.id} />
-        ))}
-      </div>
+      {previewReviews.length > 0 && (
+        <div className="student-reviews">
+          {previewReviews.map((review) => (
+            <ReviewItem review={review} key={review.id} />
+          ))}
+        </div>
+      )}
 
-      {reviews.length > PREVIEW_COUNT && (
+      {hasMoreReviews && (
         <button
           ref={openerRef}
           type="button"
           className="reviews-all-button"
           onClick={() => setIsOpen(true)}
         >
-          查看全部 {reviews.length} 条评价
+          查看全部 {orderedReviews.length} 条评价
         </button>
       )}
 
@@ -139,7 +145,7 @@ export function TeacherReviews({
               <header className="reviews-modal-header">
                 <div>
                   <h3 id={titleId}>{teacherName}老师的真实评价</h3>
-                  <p>共 {reviews.length} 条学生与家长匿名评价</p>
+                  <p>共 {orderedReviews.length} 条学生与家长匿名评价</p>
                 </div>
                 <button
                   ref={closeRef}
@@ -152,7 +158,7 @@ export function TeacherReviews({
                 </button>
               </header>
               <div className="reviews-modal-list">
-                {reviews.map((review) => (
+                {orderedReviews.map((review) => (
                   <ReviewItem review={review} key={review.id} modal />
                 ))}
               </div>

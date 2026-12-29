@@ -540,6 +540,9 @@ function buildAxis(axis) {
   };
 }
 
+const toneRank = { positive: 0, suggestion: 1, critical: 2 };
+const rankOfTone = (tone) => toneRank[tone ?? "positive"] ?? 0;
+
 const generatedData = Object.fromEntries(
   publicTeacherNames.map((teacher) => {
     const raw = rawByTeacher.get(teacher);
@@ -547,7 +550,9 @@ const generatedData = Object.fromEntries(
     const reviews = raw.reviews
       .sort(
         (a, b) =>
-          b.sortTime - a.sortTime || b.id.localeCompare(a.id, "zh-CN"),
+          rankOfTone(a.tone) - rankOfTone(b.tone) ||
+          b.sortTime - a.sortTime ||
+          b.id.localeCompare(a.id, "zh-CN"),
       )
       .filter((review) => {
         if (seenReviewText.has(review.content)) return false;
