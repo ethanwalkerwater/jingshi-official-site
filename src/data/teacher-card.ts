@@ -15,15 +15,11 @@ export interface TeacherRatings {
 export type PreferenceBucket = "left" | "center" | "right";
 
 /** 列表与卡片所需的精简教师数据（不向浏览器序列化长文案、学历详情与评价，减少 HTML/JS 体积） */
-export interface TeacherCardItem {
-  name: string;
+export interface TeacherCardItem extends SelectedTeacherCardItem {
   subject: Subject;
   gender: "男" | "女";
   /** 卡片专用图路径（591×621 原生分辨率裁切 WebP，带内容哈希） */
   cardPhoto: string | null;
-  degree: string;
-  hours: string;
-  courses: string;
   ratings: TeacherRatings;
   overall: number | null;
   classStyle: PreferenceBucket | null;
@@ -31,11 +27,17 @@ export interface TeacherCardItem {
   classroomInteraction: PreferenceBucket | null;
 }
 
+type CardRow = [label: string, value: string];
+
 export interface SelectedTeacherCardItem {
   name: string;
-  degree: string;
-  hours: string;
-  courses: string;
+  subject: string;
+  card: {
+    subject?: string;
+    courses: string;
+    rows: [CardRow, CardRow, CardRow];
+    highlight: string;
+  };
 }
 
 /** 网站角标四舍五入至一位小数，排序仍使用精确总分。 */

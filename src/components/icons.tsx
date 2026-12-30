@@ -124,19 +124,3 @@ export function IconChevronDown(props: IconProps) {
     </Stroke>
   );
 }
-
-/** 闪电图标（教师经验亮点行） */
-export function IconBolt(props: IconProps) {
-  return (
-    <svg
-      width={16}
-      height={16}
-      viewBox="0 0 24 24"
-      fill="currentColor"
-      aria-hidden="true"
-      {...props}
-    >
-      <path d="M13 2L4.9 13.2c-.3.4 0 .9.5.9H11l-1.8 7.4c-.13.55.6.83.93.38L19.1 10c.3-.4 0-.9-.5-.9H13l1.8-6.4c.13-.55-.6-.83-.93-.38z" />
-    </svg>
-  );
-}

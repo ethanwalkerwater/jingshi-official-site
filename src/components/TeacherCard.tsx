@@ -1,12 +1,11 @@
 "use client";
 
-import Link from "next/link";
 import {
   avgScore,
   type SelectedTeacherCardItem,
   type TeacherCardItem,
 } from "@/data/teacher-card";
-import { IconStar, IconBolt } from "./icons";
+import { IconStar, IconArrowRight } from "./icons";
 
 export type TeacherCardScoreMetric =
   | "overall"
@@ -52,20 +51,13 @@ export default function TeacherCard({
   scoreMetric?: TeacherCardScoreMetric;
   priority?: "high" | "eager" | "lazy";
 }) {
-  const href = `/teachers/${encodeURIComponent(teacher.name)}`;
   const overallScore = avgScore(teacher);
   const metricScore =
     scoreMetric === "overall"
       ? null
       : teacher.ratings[scoreMetric]?.toFixed(1) ?? "暂无";
-  const courses = teacher.courses
-    .split(/\s*[·/]\s*/)
-    .map((course) => course.trim())
-    .filter(Boolean)
-    .slice(0, 2);
-
   return (
-    <Link href={href} prefetch={false} className="teacher" onClick={openOnDesktop}>
+    <Card teacher={teacher}>
       <div className="teacher-photo">
         {teacher.cardPhoto ? (
           <img
@@ -98,26 +90,45 @@ export default function TeacherCard({
           </span>
         )}
       </div>
-      <div className="teacher-body">
-        <h3 className="teacher-name">{teacher.name}</h3>
-        <p className="teacher-degree">{teacher.degree}</p>
-        <p className="teacher-highlight">
-          <IconBolt />
-          <span>{teacher.hours}</span>
-        </p>
-        <div className="teacher-tags" aria-label={`所授课程：${teacher.courses}`}>
-          {courses.map((course) => (
-            <span className="tag" key={course}>
-              {course}
-            </span>
-          ))}
-        </div>
-      </div>
-    </Link>
+    </Card>
   );
 }
 
-/** 暂无可公开照片时的品牌占位头像（菁仕严选老师使用）。 */
+function Card({ teacher, children }: {
+  teacher: SelectedTeacherCardItem;
+  children?: React.ReactNode;
+}) {
+  const { name, card } = teacher;
+  const alias = name.match(/^(.+)（(.+)）$/);
+  return (
+    <a href={`/teachers/${encodeURIComponent(name)}`} className="teacher" onClick={openOnDesktop}>
+      {children}
+      <div className="teacher-body">
+        <div className="teacher-heading">
+          <h3 className="teacher-name">
+            {alias ? <>{alias[1]}<small>{alias[2]}</small></> : name}
+          </h3>
+          <span className="teacher-subject">{card.subject ?? teacher.subject}</span>
+        </div>
+        <p className="teacher-courses">{card.courses}</p>
+        <dl className="teacher-facts">
+          {card.rows.map(([label, value]) => (
+            <div key={label + value}>
+              <dt>{label}</dt>
+              <dd>{value}</dd>
+            </div>
+          ))}
+        </dl>
+        <div className="teacher-highlight">
+          {card.highlight}
+          <span><IconArrowRight width={18} height={18} /></span>
+        </div>
+      </div>
+    </a>
+  );
+}
+
+/** 暂无可公开照片时的品牌占位头像。 */
 export function PhotoPending({ name }: { name: string }) {
   return (
     <div className="photo-pending" role="img" aria-label={`${name}，形象照准备中`}>
@@ -131,39 +142,6 @@ export function PhotoPending({ name }: { name: string }) {
   );
 }
 
-/** 菁仕严选老师卡片：与名师卡片同一版式，不显示评分。 */
 export function SelectedTeacherCard({ teacher }: { teacher: SelectedTeacherCardItem }) {
-  const courses = teacher.courses
-    .split("·")
-    .map((course) => course.trim())
-    .slice(0, 2);
-
-  return (
-    <Link
-      href={`/teachers/${encodeURIComponent(teacher.name)}`}
-      prefetch={false}
-      className="teacher"
-      onClick={openOnDesktop}
-    >
-      <div className="teacher-photo">
-        <PhotoPending name={teacher.name} />
-        <span className="teacher-badge selected">菁仕严选</span>
-      </div>
-      <div className="teacher-body">
-        <h3 className="teacher-name">{teacher.name}</h3>
-        <p className="teacher-degree">{teacher.degree}</p>
-        <p className="teacher-highlight">
-          <IconBolt />
-          <span>{teacher.hours}</span>
-        </p>
-        <div className="teacher-tags" aria-label={`所授课程：${teacher.courses}`}>
-          {courses.map((course) => (
-            <span className="tag" key={course}>
-              {course}
-            </span>
-          ))}
-        </div>
-      </div>
-    </Link>
-  );
+  return <Card teacher={teacher} />;
 }

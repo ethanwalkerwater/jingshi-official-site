@@ -43,11 +43,12 @@ export interface Teacher {
   gender: "男" | "女";
   /** 头像路径，位于 /public/teachers 下 */
   photo: string | null;
-  /** 学历（卡片用，简短，主要院校） */
+  card: TeacherCardItem["card"];
+  /** 详情页和分享描述使用的学历摘要 */
   degree: string;
-  /** 教学时长 / 经验亮点（卡片用，简短） */
+  /** 教务选人接口使用的经验亮点 */
   hours: string;
-  /** 所授课程（卡片用） */
+  /** 完整课程 */
   courses: string;
   /** 学历详情（详情页） */
   education: string;
@@ -95,9 +96,7 @@ export function toTeacherCard(teacher: Teacher): TeacherCardItem {
     subject: teacher.subject,
     gender: teacher.gender,
     cardPhoto: teacherCardPhoto(teacher.photo),
-    degree: teacher.degree,
-    hours: teacher.hours,
-    courses: teacher.courses,
+    card: teacher.card,
     ratings: teacher.ratings,
     overall: teacher.overall,
     classStyle: teacher.classStyle ? preferenceCategory(teacher.classStyle.position) : null,
@@ -111,9 +110,8 @@ export function toTeacherCard(teacher: Teacher): TeacherCardItem {
 export function toSelectedTeacherCard(teacher: SelectedTeacher): SelectedTeacherCardItem {
   return {
     name: teacher.name,
-    degree: teacher.degree,
-    hours: teacher.hours,
-    courses: teacher.courses,
+    subject: teacher.subject,
+    card: teacher.card,
   };
 }
 
@@ -126,6 +124,15 @@ const teacherProfiles = [
     name: "应雁心",
     gender: "女",
     subject: "数学",
+    card: {
+      courses: "IGCSE · A-Level · IB · AP",
+      rows: [
+        ["录取", "伦敦大学学院（全 A*）"],
+        ["课堂", "用真题讲解评分标准"],
+        ["擅长", "训练规范的数学解题表达"],
+      ],
+      highlight: "累计授课 10,000+ 小时",
+    },
     photo: "/teachers/数学-应雁心.webp",
     degree: "伦敦大学学院（UCL）· 全 A* 录取",
     hours: "累计授课 10000+ 小时",
@@ -141,6 +148,15 @@ const teacherProfiles = [
     name: "包天翊",
     gender: "男",
     subject: "数学",
+    card: {
+      courses: "IGCSE · A-Level · IB",
+      rows: [
+        ["本科", "曼彻斯特大学"],
+        ["硕士", "香港中文大学"],
+        ["课堂", "从逻辑推导讲到实际应用"],
+      ],
+      highlight: "累计教授 500+ 名学生",
+    },
     photo: "/teachers/数学-包天翊.webp",
     degree: "香港中文大学金融数学硕士",
     hours: "累计教学 500+ 人",
@@ -155,6 +171,15 @@ const teacherProfiles = [
     name: "张劭景",
     gender: "男",
     subject: "数学",
+    card: {
+      courses: "IGCSE · A-Level · IB · AP",
+      rows: [
+        ["本科", "诺丁汉大学"],
+        ["硕士", "帝国理工学院"],
+        ["课堂", "结合考纲训练解题步骤"],
+      ],
+      highlight: "幽默互动式教学",
+    },
     photo: "/teachers/数学-张劭景.webp",
     degree: "帝国理工学院应用数学硕士",
     hours: "幽默互动式教学",
@@ -170,6 +195,15 @@ const teacherProfiles = [
     name: "陈璐怡",
     gender: "女",
     subject: "数学",
+    card: {
+      courses: "IGCSE · A-Level · IB · AP",
+      rows: [
+        ["本科", "牛津大学"],
+        ["课堂", "从基本原理推导解题思路"],
+        ["指导", "学业规划与升学路径"],
+      ],
+      highlight: "从零基础到英国 G5 录取案例",
+    },
     photo: "/teachers/数学-陈璐怡.webp",
     degree: "牛津大学研究生 · 工程系本科",
     hours: "零基础 → G5 录取案例",
@@ -185,6 +219,15 @@ const teacherProfiles = [
     name: "郑唯梓",
     gender: "男",
     subject: "数学",
+    card: {
+      courses: "A-Level 数理 · 竞赛",
+      rows: [
+        ["本科", "北京大学（双学位）"],
+        ["资质", "持有教师资格证"],
+        ["课堂", "通过提问引导学生推理"],
+      ],
+      highlight: "兼顾竞赛与应试训练",
+    },
     photo: "/teachers/数学-郑唯梓.webp",
     degree: "北京大学力学 + 经济双学位",
     hours: "竞赛与应试双经验",
@@ -199,6 +242,15 @@ const teacherProfiles = [
     name: "李品轩",
     gender: "女",
     subject: "物理",
+    card: {
+      courses: "IGCSE · A-Level · 科学",
+      rows: [
+        ["本科", "西交利物浦大学"],
+        ["硕士", "西交利物浦大学"],
+        ["经历", "曾任教于惠立、协和双语"],
+      ],
+      highlight: "累计授课 8,000+ 小时",
+    },
     photo: "/teachers/物理-李品轩.webp",
     degree: "西交利物浦大学国际教育硕士",
     hours: "累计授课 8000+ 小时",
@@ -214,6 +266,15 @@ const teacherProfiles = [
     name: "汤朔",
     gender: "男",
     subject: "物理",
+    card: {
+      courses: "IGCSE · A-Level · IB · AP",
+      rows: [
+        ["本科", "东南大学"],
+        ["硕士", "伦敦大学学院"],
+        ["课堂", "用物理模型串联知识点"],
+      ],
+      highlight: "独创「金字塔教学法」",
+    },
     photo: "/teachers/物理-汤朔.webp",
     degree: "UCL 理学硕士 · 东南大学学士",
     hours: "Physics Bowl 获奖率 +300%",
@@ -229,6 +290,15 @@ const teacherProfiles = [
     name: "王冰青",
     gender: "男",
     subject: "物理",
+    card: {
+      courses: "IGCSE · A-Level · IB · AP",
+      rows: [
+        ["本科", "清华大学"],
+        ["硕士", "加州大学戴维斯分校"],
+        ["博士", "加州大学戴维斯分校"],
+      ],
+      highlight: "从物理原理入手讲解解题方法",
+    },
     photo: "/teachers/物理-王冰青.webp",
     degree: "清华大学学士 · UC Davis 博士",
     hours: "物理 + 统计双背景",
@@ -243,6 +313,15 @@ const teacherProfiles = [
     name: "高志勇",
     gender: "男",
     subject: "物理",
+    card: {
+      courses: "IGCSE · A-Level · AP · ESAT",
+      rows: [
+        ["硕士", "上海交通大学"],
+        ["经历", "曾任职上海赫贤、万科双语"],
+        ["课堂", "用自制模拟程序讲物理"],
+      ],
+      highlight: "10 年国际课程教学经验",
+    },
     photo: "/teachers/物理-高志勇.webp",
     degree: "上海交通大学物理学硕士",
     hours: "十年国际课程教学经验",
@@ -257,6 +336,15 @@ const teacherProfiles = [
     name: "李寅鑫",
     gender: "男",
     subject: "化学",
+    card: {
+      courses: "IGCSE · A-Level · IB · AP",
+      rows: [
+        ["硕士", "宾夕法尼亚大学"],
+        ["硕士", "帝国理工学院"],
+        ["资质", "College Board AP 认证教师"],
+      ],
+      highlight: "UKChO / CCC 竞赛指导",
+    },
     photo: "/teachers/化学-李寅鑫.webp",
     degree: "宾夕法尼亚大学化学硕士",
     hours: "UKChO / CCC 优秀竞赛教练",
@@ -272,6 +360,15 @@ const teacherProfiles = [
     name: "朱毅博",
     gender: "男",
     subject: "化学",
+    card: {
+      courses: "A-Level · IB · 标化",
+      rows: [
+        ["本科", "加州大学戴维斯分校"],
+        ["硕士", "西北大学"],
+        ["擅长", "低龄学生理科思维训练"],
+      ],
+      highlight: "累计授课 3,000+ 小时",
+    },
     photo: "/teachers/化学-朱毅博.webp",
     degree: "西北大学硕士 · UC Davis 本科",
     hours: "授课 3000+ 小时",
@@ -286,6 +383,15 @@ const teacherProfiles = [
     name: "蒋思芸",
     gender: "女",
     subject: "理科",
+    card: {
+      courses: "ESAT · TMUA · A-Level · GCSE",
+      rows: [
+        ["高中", "英国就读"],
+        ["本科", "剑桥大学"],
+        ["硕士", "剑桥大学、巴斯大学"],
+      ],
+      highlight: "在英国学习和工作 14 年",
+    },
     photo: "/teachers/理科-蒋思芸.webp",
     degree: "剑桥化学工程硕士",
     hours: "留英 14 年",
@@ -302,6 +408,15 @@ const teacherProfiles = [
     name: "刘艳阳",
     gender: "女",
     subject: "经济",
+    card: {
+      courses: "A-Level · AP",
+      rows: [
+        ["本科", "麦考瑞大学"],
+        ["硕士", "堪培拉大学"],
+        ["课堂", "从高频考点梳理得分逻辑"],
+      ],
+      highlight: "10 年海外留学经历",
+    },
     photo: "/teachers/经济-刘艳阳.webp",
     degree: "堪培拉大学 MBA",
     hours: "A-Level 经济 A 率 90%+",
@@ -317,6 +432,15 @@ const teacherProfiles = [
     name: "马怡婷",
     gender: "女",
     subject: "经济",
+    card: {
+      courses: "IGCSE · A-Level · AP · IB",
+      rows: [
+        ["本科", "威斯康星大学麦迪逊分校"],
+        ["硕士", "圣路易斯华盛顿大学"],
+        ["课堂", "对照评分标准拆解经济题"],
+      ],
+      highlight: "累计授课 3,000+ 小时",
+    },
     photo: "/teachers/经济-马怡婷.webp",
     degree: "圣路易斯华盛顿大学硕士",
     hours: "累计授课 3000+ 小时",
@@ -332,6 +456,15 @@ const teacherProfiles = [
     name: "唐择运",
     gender: "男",
     subject: "英语",
+    card: {
+      courses: "雅思 · 托福 · 学术英语",
+      rows: [
+        ["硕士", "宾夕法尼亚大学"],
+        ["研究", "英语词汇习得与口语表达"],
+        ["擅长", "雅思全科、托福口语与写作"],
+      ],
+      highlight: "通过语块训练英语表达",
+    },
     photo: "/teachers/英语-唐择运.webp",
     degree: "宾夕法尼亚大学 TESOL 硕士",
     hours: "语块输入-输出闭环",
@@ -349,6 +482,15 @@ const teacherProfiles = [
     name: "陈依依",
     gender: "女",
     subject: "英语",
+    card: {
+      courses: "雅思 · SAT / ACT 文法",
+      rows: [
+        ["本科", "上海外国语大学"],
+        ["硕士", "伯明翰大学"],
+        ["课堂", "按题型讲解评分标准"],
+      ],
+      highlight: "专注雅思阅读与写作",
+    },
     photo: "/teachers/英语-陈依依.webp",
     degree: "伯明翰大学 TESOL 硕士",
     hours: "雅思阅读写作专精",
@@ -364,6 +506,15 @@ const teacherProfiles = [
     name: "黄钢",
     gender: "男",
     subject: "英语",
+    card: {
+      courses: "雅思 · 托福 · A-Level 文学",
+      rows: [
+        ["硕士", "香港中文大学"],
+        ["资质", "英语专业八级"],
+        ["课堂", "英式发音与沉浸式教学"],
+      ],
+      highlight: "CATTI 二级笔译",
+    },
     photo: "/teachers/英语-黄钢.webp",
     degree: "香港中文大学翻译学硕士",
     hours: "英国私校申请成功率 100%",
@@ -378,6 +529,15 @@ const teacherProfiles = [
     name: "蓝浪",
     gender: "男",
     subject: "英语",
+    card: {
+      courses: "雅思 · 托福 · IGCSE 文学",
+      rows: [
+        ["本科", "四川大学"],
+        ["硕士", "伦敦国王学院"],
+        ["课堂", "用已知知识引出新考点"],
+      ],
+      highlight: "擅长雅思短期冲刺",
+    },
     photo: "/teachers/英语-蓝浪.webp",
     degree: "伦敦国王学院教育政策硕士",
     hours: "小分平均提升 1-1.5 分",
@@ -393,6 +553,15 @@ const teacherProfiles = [
     name: "Valentina Lin",
     gender: "女",
     subject: "英语",
+    card: {
+      courses: "IGCSE · A-Level · IB · SAT",
+      rows: [
+        ["毕业", "范德堡大学（优等荣誉）"],
+        ["就读", "复旦大学"],
+        ["课堂", "精读文学作品，讨论观点"],
+      ],
+      highlight: "17 年欧美生活与学习经历",
+    },
     photo: "/teachers/英语-Valentina Lin.webp",
     degree: "范德堡大学优等荣誉毕业",
     hours: "EPQ 项目 80% 获 A*",
@@ -409,6 +578,15 @@ const teacherProfiles = [
     name: "刘峥",
     gender: "男",
     subject: "英语",
+    card: {
+      courses: "雅思 · 托福 · 学术英语",
+      rows: [
+        ["硕士", "加拿大女王大学"],
+        ["经历", "曾任高校讲师"],
+        ["资质", "剑桥 CELTA 认证"],
+      ],
+      highlight: "8 年英语教学经验",
+    },
     photo: "/teachers/英语-刘峥.webp",
     degree: "加拿大女王大学 MBA",
     hours: "8 年英语全赛道教学",
@@ -426,6 +604,15 @@ const teacherProfiles = [
     name: "Jack Hou（侯东淳）",
     gender: "男",
     subject: "英语",
+    card: {
+      courses: "剑桥少儿英语 · KET / PET",
+      rows: [
+        ["中学", "英国就读"],
+        ["本科", "格林威治大学"],
+        ["课堂", "按测评结果调整教材和节奏"],
+      ],
+      highlight: "CertTESOL 英语教师认证",
+    },
     photo: "/teachers/英语-Jack Hou（侯东淳）.webp",
     degree: "格林威治大学酒店管理学士",
     hours: "雅思 8.5 · 前新东方教师",
@@ -445,6 +632,15 @@ const teacherProfiles = [
     name: "王储君",
     gender: "男",
     subject: "英语",
+    card: {
+      courses: "雅思 · KET / PET / FCE",
+      rows: [
+        ["本科", "曼彻斯特大学"],
+        ["资质", "TESOL 教师认证"],
+        ["擅长", "国际课程衔接辅导"],
+      ],
+      highlight: "10 年以上教龄",
+    },
     photo: "/teachers/英语-王储君.webp",
     degree: "曼彻斯特大学本科 · TESOL 认证",
     hours: "10 年以上教龄",
@@ -459,6 +655,16 @@ const teacherProfiles = [
     name: "罗健文",
     gender: "男",
     subject: "英语",
+    card: {
+      subject: "会计",
+      courses: "IGCSE · A-Level · 会计与商科",
+      rows: [
+        ["本科", "曼彻斯特大学（全奖）"],
+        ["资质", "ICAEW 会员"],
+        ["课堂", "结合真实商业案例讲会计"],
+      ],
+      highlight: "ICAEW 全科一次通过",
+    },
     photo: "/teachers/英语-罗健文.webp",
     degree: "曼彻斯特大学全奖 · ICAEW 会员",
     hours: "ICAEW 全科一次通过",
@@ -569,7 +775,7 @@ export async function getTeachers(): Promise<Teacher[]> {
 
 /** 菁仕严选老师：仅展示师资信息；暂不展示照片、评分、课堂体验与评价。 */
 export interface SelectedTeacher
-  extends Pick<Teacher, "name" | "degree" | "hours" | "courses" | "education" | "style"> {
+  extends Pick<Teacher, "name" | "card" | "degree" | "hours" | "courses" | "education" | "style"> {
   /** 学科（不参与名师筛选，可超出 Subject 范围） */
   subject: string;
   /** 适合年龄段 */
@@ -580,6 +786,15 @@ export const selectedTeachers: SelectedTeacher[] = [
   {
     name: "刘老师",
     subject: "数学",
+    card: {
+      courses: "AMC8 · 13+ · IGCSE",
+      rows: [
+        ["本科", "中山大学"],
+        ["硕士", "杜伦大学"],
+        ["经历", "奥数与双语学校教学经验"],
+      ],
+      highlight: "累计教授 700+ 名学生",
+    },
     degree: "杜伦大学金融硕士",
     hours: "累计教学 700+ 人",
     courses: "AMC8 · 13+ 数学 · IGCSE 数学",
@@ -591,6 +806,15 @@ export const selectedTeachers: SelectedTeacher[] = [
   {
     name: "Cherry老师",
     subject: "数学",
+    card: {
+      courses: "IGCSE · A-Level",
+      rows: [
+        ["硕士", "南安普顿大学"],
+        ["经验", "累计教授 800+ 名学生"],
+        ["课堂", "按学生基础调整教学进度"],
+      ],
+      highlight: "10 年以上数学教学经验",
+    },
     degree: "南安普顿大学教育学硕士",
     hours: "10 年+ AP / A-Level 数学教学",
     courses: "IGCSE · A-Level 数学",
@@ -602,6 +826,15 @@ export const selectedTeachers: SelectedTeacher[] = [
   {
     name: "朱老师",
     subject: "物理",
+    card: {
+      courses: "IGCSE · A-Level",
+      rows: [
+        ["硕士", "加州大学洛杉矶分校"],
+        ["经历", "曾在温哥华、洛杉矶授课"],
+        ["擅长", "物理竞赛与国际课程辅导"],
+      ],
+      highlight: "中英文双语授课",
+    },
     degree: "UCLA 材料科学与工程硕士",
     hours: "全英文 / 国语双语授课",
     courses: "IGCSE · A-Level 物理",
@@ -613,6 +846,15 @@ export const selectedTeachers: SelectedTeacher[] = [
   {
     name: "Lisa老师",
     subject: "物理",
+    card: {
+      courses: "IGCSE · A-Level · 物理碗",
+      rows: [
+        ["本科", "长春师范大学"],
+        ["资质", "国际教师资格证"],
+        ["擅长", "物理竞赛辅导"],
+      ],
+      highlight: "持高中物理教师资格证",
+    },
     degree: "长春师范大学双语物理学士",
     hours: "CAIE 考试 A 率 90%+",
     courses: "IGCSE · A-Level 物理 · 物理碗等竞赛",
@@ -624,6 +866,15 @@ export const selectedTeachers: SelectedTeacher[] = [
   {
     name: "Justin",
     subject: "经济",
+    card: {
+      courses: "A-Level",
+      rows: [
+        ["硕士", "牛津大学"],
+        ["博士", "清华大学"],
+        ["课堂", "用国际案例讲解经济学"],
+      ],
+      highlight: "牛津、剑桥申请指导经验",
+    },
     degree: "清华大学经济学博士",
     hours: "牛剑名校申请指导经验",
     courses: "A-Level 经济",
@@ -635,6 +886,15 @@ export const selectedTeachers: SelectedTeacher[] = [
   {
     name: "牛老师",
     subject: "中文",
+    card: {
+      courses: "IGCSE 中文",
+      rows: [
+        ["硕士", "浙江师范大学"],
+        ["资质", "高中语文教师资格证"],
+        ["课堂", "中英双语讲解语言与文化"],
+      ],
+      highlight: "曾任教海外孔子学院",
+    },
     degree: "浙江师范大学汉语国际教育硕士",
     hours: "曾任教海外孔子学院",
     courses: "IGCSE 中文",
@@ -646,6 +906,15 @@ export const selectedTeachers: SelectedTeacher[] = [
   {
     name: "Hehe老师",
     subject: "计算机",
+    card: {
+      courses: "A-Level 计算机科学",
+      rows: [
+        ["硕士", "复旦大学"],
+        ["硕士", "湖南大学"],
+        ["资质", "高中教师资格证"],
+      ],
+      highlight: "累计教授 800+ 名学生",
+    },
     degree: "复旦大学硕士",
     hours: "累计教学 800+ 人",
     courses: "A-Level 计算机科学",
@@ -657,6 +926,15 @@ export const selectedTeachers: SelectedTeacher[] = [
   {
     name: "袁老师",
     subject: "西班牙语",
+    card: {
+      courses: "DELE / SIELE · 西语留学",
+      rows: [
+        ["院校", "马德里康普顿斯大学"],
+        ["经历", "曾在上海大学授课"],
+        ["资质", "SIELE C1"],
+      ],
+      highlight: "15 年教龄 · DELE C2",
+    },
     degree: "马德里康普顿斯大学西班牙语教育学",
     hours: "教龄 15 年 · DELE C2",
     courses: "西班牙语 · DELE / SIELE 考级 · 西语留学",
@@ -668,6 +946,15 @@ export const selectedTeachers: SelectedTeacher[] = [
   {
     name: "王老师",
     subject: "经济",
+    card: {
+      courses: "A-Level · AP · IGCSE",
+      rows: [
+        ["硕士", "南卫理公会大学"],
+        ["经历", "曾在互联网企业任职"],
+        ["指导", "英国大学申请"],
+      ],
+      highlight: "结合现实案例讲解经济学",
+    },
     degree: "南卫理公会大学管理学硕士",
     hours: "IGCSE A 率 90%",
     courses: "A-Level 经济 · AP 经济 · IGCSE 经济 · 商科",
@@ -679,6 +966,15 @@ export const selectedTeachers: SelectedTeacher[] = [
   {
     name: "Angela老师",
     subject: "经济",
+    card: {
+      courses: "IGCSE 经济",
+      rows: [
+        ["硕士", "东英吉利亚大学"],
+        ["经验", "近 9 年 IGCSE 经济教学"],
+        ["课堂", "擅长把经济学讲得通俗易懂"],
+      ],
+      highlight: "累计教授 800+ 名学生",
+    },
     degree: "东英吉利亚大学管理学硕士",
     hours: "累计教学 800+ 人",
     courses: "IGCSE 经济",
@@ -690,6 +986,15 @@ export const selectedTeachers: SelectedTeacher[] = [
   {
     name: "Huiqi老师",
     subject: "人文",
+    card: {
+      courses: "GCSE 地理 · 历史 · 人文社科",
+      rows: [
+        ["本科", "湖首大学"],
+        ["本科", "康考迪亚大学"],
+        ["经历", "曾任国际学校社科组长"],
+      ],
+      highlight: "10 年以上一线教学经验",
+    },
     degree: "湖首大学教育学学士",
     hours: "10 年+ 一线教学",
     courses: "GCSE 地理 · 历史 · 人文社科",
